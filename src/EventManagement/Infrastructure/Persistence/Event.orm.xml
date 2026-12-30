@@ -19,6 +19,11 @@
         <field name="limited" type="smallint" />
         <field name="createdAt" type="datetime_immutable" />
         <field name="hash" type="string" length="64" />
+        <field name="version" type="integer" version="true">
+            <options>
+                <option name="default">1</option>
+            </options>
+        </field>
 
         <one-to-many field="registrations" target-entity="App\EventManagement\Domain\Entity\EventRegistry" mapped-by="event" fetch="LAZY">
             <cascade>

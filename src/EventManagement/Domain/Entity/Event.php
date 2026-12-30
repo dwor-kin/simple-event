@@ -1,7 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\EventManagement\Domain\Entity;
 
+use App\EventManagement\Domain\Dictionary\ParticipantRole;
+use App\EventManagement\Domain\Exception\NoSeatsAvailable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 
@@ -27,8 +31,11 @@ class Event
 
     private string $hash;
 
-    /** @var null|Collection<int, EventRegistry> */
-    private ?Collection $registrations;
+    /** @var Collection<int, EventRegistry> */
+    private Collection $registrations;
+
+    /** Optimistic lock: two workers cannot take the same last seat. */
+    private int $version = 1;
 
     public function __construct(string $uuid)
     {
@@ -36,14 +43,22 @@ class Event
         $this->registrations = new ArrayCollection();
     }
 
+    /**
+     * @return Collection<int, EventRegistry>
+     */
     public function getRegistrations(): Collection
     {
         return $this->registrations;
     }
 
-    public function getUuid(): int
+    public function getUuid(): string
     {
         return $this->uuid;
+    }
+
+    public function getVersion(): int
+    {
+        return $this->version;
     }
 
     public function getName(): string
@@ -144,34 +159,43 @@ class Event
         return $this->hash;
     }
 
-    public function registerUser(string $userUuid): void
+    public function registerUser(string $userUuid, ParticipantRole $role = ParticipantRole::Participant): void
     {
         if ($this->isUserRegistered($userUuid)) {
             throw new \DomainException('User already registered for this event.');
         }
 
-        $this->registrations[] = new EventRegistry($this, $userUuid, new \DateTimeImmutable());
+        // A host does not take a seat.
+        $takesSeat = $this->limited === 1 && $role === ParticipantRole::Participant;
 
-        if ($this->limited === 1) {
+        if ($takesSeat && $this->availablePlaces <= 0) {
+            throw new NoSeatsAvailable('No seats left for this event.');
+        }
+
+        $this->registrations->add(new EventRegistry($this, $userUuid, new \DateTimeImmutable(), $role));
+
+        if ($takesSeat) {
             $this->availablePlaces--;
         }
     }
 
     public function unregisterUser(string $userUuid): void
     {
-        $registrationToRemove = $this->registrations->filter(function (EventRegistry $registration) use ($userUuid) {
-            return $registration->getUserUuid() === $userUuid;
-        })->first();
+        foreach ($this->registrations as $registration) {
+            if ($registration->getUserUuid() !== $userUuid) {
+                continue;
+            }
 
-        if ($registrationToRemove === false) {
-            throw new \DomainException('User is not registered for this event.');
+            $this->registrations->removeElement($registration);
+
+            if ($this->limited === 1 && $registration->getRole() === ParticipantRole::Participant) {
+                $this->availablePlaces++;
+            }
+
+            return;
         }
 
-        $this->registrations->removeElement($registrationToRemove);
-
-        if ($this->limited === 1) {
-            $this->availablePlaces++;
-        }
+        throw new \DomainException('User is not registered for this event.');
     }
 
     public function isUserRegistered(string $userUuid): bool

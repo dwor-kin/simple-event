@@ -1,0 +1,343 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$value of class App\\Shared\\ValueObject\\IntegerVO constructor expects int, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/EventManagement/Application/Listener/CreateEventListener.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between null and App\\EventManagement\\Domain\\Entity\\Event will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/EventManagement/Application/Listener/RegisterUserToEventListener.php
+
+		-
+			message: '#^Method App\\EventManagement\\Domain\\Repository\\EventRegistryRepositoryInterface\:\:findAll\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/EventManagement/Domain/Repository/EventRegistryRepositoryInterface.php
+
+		-
+			message: '#^Method App\\EventManagement\\Domain\\Repository\\EventRepositoryInterface\:\:findAll\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/EventManagement/Domain/Repository/EventRepositoryInterface.php
+
+		-
+			message: '#^Cannot access offset ''available_places'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/CreateEventController.php
+
+		-
+			message: '#^Cannot access offset ''creator'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/CreateEventController.php
+
+		-
+			message: '#^Cannot access offset ''description'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/CreateEventController.php
+
+		-
+			message: '#^Cannot access offset ''end'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/CreateEventController.php
+
+		-
+			message: '#^Cannot access offset ''limited'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/CreateEventController.php
+
+		-
+			message: '#^Cannot access offset ''name'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/CreateEventController.php
+
+		-
+			message: '#^Cannot access offset ''start'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/CreateEventController.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/CreateEventController.php
+
+		-
+			message: '#^Parameter \#1 \$creator of class App\\EventManagement\\Application\\Message\\CreateEventCommand constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/CreateEventController.php
+
+		-
+			message: '#^Parameter \#1 \$datetime of class DateTime constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/EventManagement/Infrastructure/Controller/Api/CreateEventController.php
+
+		-
+			message: '#^Parameter \#2 \$name of class App\\EventManagement\\Application\\Message\\CreateEventCommand constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/CreateEventController.php
+
+		-
+			message: '#^Parameter \#3 \$description of class App\\EventManagement\\Application\\Message\\CreateEventCommand constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/CreateEventController.php
+
+		-
+			message: '#^Cannot access offset ''eventUuid'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/RegisterUserToEventController.php
+
+		-
+			message: '#^Cannot access offset ''userUuid'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/RegisterUserToEventController.php
+
+		-
+			message: '#^Parameter \#1 \$userUuid of class App\\EventManagement\\Application\\Message\\RegisterUserToEventCommand constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/RegisterUserToEventController.php
+
+		-
+			message: '#^Parameter \#2 \$eventUuid of class App\\EventManagement\\Application\\Message\\RegisterUserToEventCommand constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/EventManagement/Infrastructure/Controller/Api/RegisterUserToEventController.php
+
+		-
+			message: '#^Parameter \#2 \$entityClass of method Doctrine\\Bundle\\DoctrineBundle\\Repository\\LazyServiceEntityRepository\<App\\UserManagement\\Domain\\Entity\\User\>\:\:__construct\(\) expects class\-string\<App\\UserManagement\\Domain\\Entity\\User\>, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/EventManagement/Infrastructure/Repository/EventRegistryRepository.php
+
+		-
+			message: '#^Method App\\EventManagement\\Infrastructure\\Repository\\EventRepository\:\:findEventByHash\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/EventManagement/Infrastructure/Repository/EventRepository.php
+
+		-
+			message: '#^Method App\\EventManagement\\Infrastructure\\Repository\\EventRepository\:\:findEventByHash\(\) should return App\\EventManagement\\Domain\\Entity\\Event\|null but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/EventManagement/Infrastructure/Repository/EventRepository.php
+
+		-
+			message: '#^Parameter \#2 \$entityClass of method Doctrine\\Bundle\\DoctrineBundle\\Repository\\LazyServiceEntityRepository\<App\\UserManagement\\Domain\\Entity\\User\>\:\:__construct\(\) expects class\-string\<App\\UserManagement\\Domain\\Entity\\User\>, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/EventManagement/Infrastructure/Repository/EventRepository.php
+
+		-
+			message: '#^Method App\\Shared\\ValueObject\\ArrayVO\:\:__construct\(\) has parameter \$values with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Shared/ValueObject/ArrayVO.php
+
+		-
+			message: '#^Method App\\Shared\\ValueObject\\ArrayVO\:\:getValues\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Shared/ValueObject/ArrayVO.php
+
+		-
+			message: '#^Property App\\Shared\\ValueObject\\ArrayVO\:\:\$values type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Shared/ValueObject/ArrayVO.php
+
+		-
+			message: '#^Parameter \#1 \$email of method App\\UserManagement\\Application\\Service\\CreateUserService\:\:handle\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/UserManagement/Application/Command/CreateUserCommand.php
+
+		-
+			message: '#^Parameter \#2 \$password of method App\\UserManagement\\Application\\Service\\CreateUserService\:\:handle\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/UserManagement/Application/Command/CreateUserCommand.php
+
+		-
+			message: '#^Method App\\UserManagement\\Application\\Security\\JWTBlacklistAuthenticator\:\:__construct\(\) has parameter \$userProvider with generic interface Symfony\\Component\\Security\\Core\\User\\UserProviderInterface but does not specify its types\: TUser$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/UserManagement/Application/Security/JWTBlacklistAuthenticator.php
+
+		-
+			message: '#^Property App\\UserManagement\\Application\\Security\\JWTBlacklistAuthenticator\:\:\$tokenBlackService is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: src/UserManagement/Application/Security/JWTBlacklistAuthenticator.php
+
+		-
+			message: '#^Method App\\UserManagement\\Application\\Service\\CreateUserService\:\:handle\(\) has parameter \$role with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/UserManagement/Application/Service/CreateUserService.php
+
+		-
+			message: '#^Method App\\UserManagement\\Domain\\Entity\\User\:\:getRoles\(\) should return array\<string\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: src/UserManagement/Domain/Entity/User.php
+
+		-
+			message: '#^Method App\\UserManagement\\Domain\\Entity\\User\:\:getUserIdentifier\(\) should return non\-empty\-string but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: src/UserManagement/Domain/Entity/User.php
+
+		-
+			message: '#^Method App\\UserManagement\\Domain\\Entity\\User\:\:setRoles\(\) has parameter \$roles with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/UserManagement/Domain/Entity/User.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_unique expects an array of values castable to string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/UserManagement/Domain/Entity/User.php
+
+		-
+			message: '#^Property App\\UserManagement\\Domain\\Entity\\User\:\:\$roles type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/UserManagement/Domain/Entity/User.php
+
+		-
+			message: '#^Method App\\UserManagement\\Domain\\Repository\\UserRepositoryInterface\:\:findAll\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/UserManagement/Domain/Repository/UserRepositoryInterface.php
+
+		-
+			message: '#^Cannot access offset ''email'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/UserManagement/Infrastructure/Controller/Api/AuthController.php
+
+		-
+			message: '#^Cannot access offset ''password'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/UserManagement/Infrastructure/Controller/Api/AuthController.php
+
+		-
+			message: '#^Parameter \#1 \$email of class App\\UserManagement\\Application\\Command\\LoginUserCommand constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/UserManagement/Infrastructure/Controller/Api/AuthController.php
+
+		-
+			message: '#^Parameter \#2 \$password of class App\\UserManagement\\Application\\Command\\LoginUserCommand constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/UserManagement/Infrastructure/Controller/Api/AuthController.php
+
+		-
+			message: '#^Method App\\UserManagement\\Infrastructure\\Repository\\UserRepository\:\:findByEmail\(\) should return App\\UserManagement\\Domain\\Entity\\User\|null but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/UserManagement/Infrastructure/Repository/UserRepository.php
+
+		-
+			message: '#^Attribute class JetBrains\\PhpStorm\\NoReturn does not exist\.$#'
+			identifier: attribute.notFound
+			count: 1
+			path: src/__Legacy/Controller/CreateEventController.php
+
+		-
+			message: '#^Method App\\__Legacy\\Message\\EventMessage\:\:__construct\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/__Legacy/Message/EventMessage.php
+
+		-
+			message: '#^Method App\\__Legacy\\Message\\EventMessage\:\:getData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/__Legacy/Message/EventMessage.php
+
+		-
+			message: '#^Property App\\__Legacy\\Message\\EventMessage\:\:\$data type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/__Legacy/Message/EventMessage.php
+
+		-
+			message: '#^Class App\\__Legacy\\Entity\\Event not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/__Legacy/Repository/EventRepository.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid type App\\__Legacy\\Entity\\Event\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/__Legacy/Repository/EventRepository.php
+
+		-
+			message: '#^Class App\\__Legacy\\Entity\\User not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/__Legacy/Repository/UserRepository.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid type App\\__Legacy\\Entity\\User\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/__Legacy/Repository/UserRepository.php
+
+		-
+			message: '#^Parameter \$user of method App\\__Legacy\\Repository\\UserRepository\:\:save\(\) has invalid type App\\__Legacy\\Entity\\User\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/__Legacy/Repository/UserRepository.php
+
+		-
+			message: '#^Method App\\__Legacy\\Repository\\UserRepositoryInterface\:\:findAll\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/__Legacy/Repository/UserRepositoryInterface.php
+
+		-
+			message: '#^Parameter \$user of method App\\__Legacy\\Repository\\UserRepositoryInterface\:\:save\(\) has invalid type App\\__Legacy\\Entity\\User\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/__Legacy/Repository/UserRepositoryInterface.php
+
+		-
+			message: '#^Call to method setEmail\(\) on an unknown class App\\__Legacy\\Entity\\User\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/__Legacy/Service/CreateUserService.php
+
+		-
+			message: '#^Call to method setPassword\(\) on an unknown class App\\__Legacy\\Entity\\User\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/__Legacy/Service/CreateUserService.php
+
+		-
+			message: '#^Instantiated class App\\__Legacy\\Entity\\User not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/__Legacy/Service/CreateUserService.php

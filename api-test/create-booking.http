@@ -1,0 +1,7 @@
+POST http://localhost:8000/api/booking
+content-type: application/json
+authorization: Bearer <token z /api/user/login>
+
+{
+  "eventId": "9612629a-78ef-4da9-bd0a-13b6a9662a55"
+}

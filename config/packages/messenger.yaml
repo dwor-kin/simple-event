@@ -55,15 +55,52 @@ framework:
           queues:
             booking_queue:
               binding_keys: ['create_booking']
+      async_booking_requested:
+        dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+        serializer: App\Shared\Infrastructure\Messenger\IntegrationEventSerializer
+        retry_strategy:
+          max_retries: 3
+          delay: 1000
+          multiplier: 2
+          max_delay: 10000
+        options:
+          exchange:
+            name: 'booking_events'
+            type: 'topic'
+            default_publish_routing_key: booking.requested
+          queues:
+            event_management.booking_requested:
+              binding_keys: ['booking.requested']
+      async_seat_results:
+        dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+        serializer: App\Shared\Infrastructure\Messenger\IntegrationEventSerializer
+        retry_strategy:
+          max_retries: 3
+          delay: 1000
+          multiplier: 2
+          max_delay: 10000
+        options:
+          exchange:
+            name: 'event_management_events'
+            type: 'topic'
+            default_publish_routing_key: seat.result
+          queues:
+            booking_management.seat_results:
+              binding_keys: ['seat.result']
       failed:
         dsn: 'doctrine://default?queue_name=failed&auto_setup=0'
     routing:
       'App\EventManagement\Application\Message\CreateEventCommand': async
       'App\EventManagement\Application\Message\RegisterUserToEventCommand': async_register
       'App\BookingManagement\Application\Message\CreateBookingCommand': async_booking
+      'App\Shared\IntegrationEvent\BookingRequested': async_booking_requested
+      'App\Shared\IntegrationEvent\SeatReserved': async_seat_results
+      'App\Shared\IntegrationEvent\SeatRejected': async_seat_results
 
 when@test:
   framework:
     messenger:
       transports:
         async_booking: 'in-memory://?serialize=true'
+        async_booking_requested: 'in-memory://?serialize=true'
+        async_seat_results: 'in-memory://?serialize=true'

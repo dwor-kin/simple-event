@@ -15,6 +15,14 @@
 
         <field name="userUuid" type="uuid" column="user_uuid"/>
         <field name="status" type="integer"/>
-        <field name="createdAt" type="datetime" column="created_at"/>
+        <field name="createdAt" type="datetime_immutable" column="created_at"/>
+        <field name="role" type="string" length="20" enum-type="App\EventManagement\Domain\Dictionary\ParticipantRole">
+            <options>
+                <option name="default">participant</option>
+            </options>
+        </field>
+        <unique-constraints>
+            <unique-constraint name="unique_event_user" columns="event_uuid,user_uuid"/>
+        </unique-constraints>
     </entity>
 </doctrine-mapping>
