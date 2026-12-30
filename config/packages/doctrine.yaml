@@ -42,8 +42,8 @@ doctrine:
 when@test:
     doctrine:
         dbal:
-            # "TEST_TOKEN" is typically set by ParaTest
-            dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+            # Tests use a throwaway SQLite file, so they never touch the MySQL data.
+            url: 'sqlite:///%kernel.project_dir%/var/test.db'
 
 when@prod:
     doctrine:

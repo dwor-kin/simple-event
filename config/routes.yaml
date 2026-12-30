@@ -2,6 +2,7 @@ booking_management:
     resource: '../src/BookingManagement/Infrastructure/Controller/Api'
     type: attribute
     prefix: /api/booking
+    trailing_slash_on_root: false
 
 user_management:
     resource: '../src/UserManagement/Infrastructure/Controller/Api'

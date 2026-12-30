@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Shared\ValueObject;
 
+use InvalidArgumentException;
+
 class Hash256VO
 {
     private string $hash;

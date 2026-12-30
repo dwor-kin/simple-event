@@ -2,10 +2,11 @@
 
 namespace App\UserManagement\Domain\Entity;
 
+use App\Shared\Security\AuthenticatedUser;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
-class User implements UserInterface, PasswordAuthenticatedUserInterface
+class User implements AuthenticatedUser, UserInterface, PasswordAuthenticatedUserInterface
 {
     private string $uuid;
 

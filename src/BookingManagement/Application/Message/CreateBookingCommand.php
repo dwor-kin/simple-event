@@ -1,21 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\BookingManagement\Application\Message;
 
-readonly class CreateBookingCommand
+final readonly class CreateBookingCommand
 {
     public function __construct(
-        private string $user,
-        private string $event
-    ) {}
-
-    public function getUser(): string
-    {
-        return $this->user;
-    }
-
-    public function getEvent(): string
-    {
-        return $this->event;
+        public string $bookingId,
+        public string $userId,
+        public string $eventId,
+    ) {
     }
 }

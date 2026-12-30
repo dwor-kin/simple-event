@@ -5,14 +5,15 @@
                           https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
 
     <entity name="App\BookingManagement\Domain\Entity\Booking" table="booking" repository-class="App\BookingManagement\Infrastructure\Repository\BookingRepository">
-        <id name="id" type="integer">
-            <generator strategy="AUTO"/>
+        <id name="id" type="string" length="36">
+            <generator strategy="NONE"/>
         </id>
-        <field name="user" column="user" type="string" length="36"/>
-        <field name="event" column="event" type="string" length="36"/>
+        <field name="userId" column="user_uuid" type="string" length="36"/>
+        <field name="eventId" column="event_uuid" type="string" length="36"/>
+        <field name="status" type="string" length="20" enum-type="App\BookingManagement\Domain\Entity\BookingStatus"/>
         <field name="createdAt" type="datetime_immutable"/>
         <unique-constraints>
-            <unique-constraint name="unique_user_event" columns="user,event" />
+            <unique-constraint name="unique_user_event" columns="user_uuid,event_uuid" />
         </unique-constraints>
     </entity>
 </doctrine-mapping>

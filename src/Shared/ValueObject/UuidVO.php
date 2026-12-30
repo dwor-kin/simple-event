@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Shared\ValueObject;
 
+use InvalidArgumentException;
 use Ramsey\Uuid\Uuid;
 
 class UuidVO extends StringVO

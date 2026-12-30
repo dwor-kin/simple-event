@@ -5,6 +5,15 @@ framework:
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 
+    property_info:
+        with_constructor_extractor: true
+
+    cache:
+        pools:
+            cache.token_blacklist:
+                adapter: cache.adapter.redis
+                provider: '%env(REDIS_URL)%'
+
     #esi: true
     #fragments: true
 

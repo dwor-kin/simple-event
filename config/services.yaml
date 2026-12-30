@@ -28,26 +28,14 @@ services:
 
     App\UserManagement\Application\Service\TokenBlacklistService:
         arguments:
-            $redis: '@cache.app'
-
-    lexik_jwt_authentication.jwt_manager:
-        class: Lexik\JWTAuthenticationBundle\Services\JWTManager
-
-    # Token Extractor
-    lexik_jwt_authentication.token_extractor:
-        class: Lexik\JWTAuthenticationBundle\Services\TokenExtractor
-
-    app_user_provider:
-        class: Lexik\Bundle\JWTAuthenticationBundle\Security\User\JWTUserProvider
-        arguments:
-            - 'App\UserManagement\Domain\Entity\User'
+            $redis: '@cache.token_blacklist'
 
     App\UserManagement\Application\Security\JWTBlacklistAuthenticator:
         arguments:
             $jwtManager: '@lexik_jwt_authentication.jwt_manager'
             $eventDispatcher: '@event_dispatcher'
-            $tokenExtractor: '@lexik_jwt_authentication.token_extractor'
-            $userProvider: '@app_user_provider' # lub inny odpowiedni serwis
+            $tokenExtractor: '@lexik_jwt_authentication.extractor.chain_extractor'
+            $userProvider: '@security.user.provider.concrete.app_user_provider'
             $tokenBlacklistService: '@App\UserManagement\Application\Service\TokenBlacklistService'
 
     App\EventManagement\Application\Listener\CreateEventListener:
