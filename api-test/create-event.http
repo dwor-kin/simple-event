@@ -1,0 +1,14 @@
+POST localhost:8000/api/event/create
+content-type: application/json
+authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE3MzY2OTExMDEsImV4cCI6MTczNjY5NDcwMSwicm9sZXMiOlsiUk9MRV9VU0VSIl0sInVzZXJuYW1lIjoiZHdvcmtvbm9mYW1iZXJAZ21haWwuY29tIn0.WxKJly479CvP27HIJx65nHBD2yUc70zLYkO-QwrlkjGQPWtWlAxKE8r_MoRPFpv8jm1Xf_Xgsan9hbIY12BCcSQbAJjKAqT6IExnJODs3KH3-JdjAZ1ZvkdAOyN2psn7oY6fxrzM-yl_JHrlM3yhb1Tm_4XZ8sZW1j7Q05GkleXijgFDPOtr0bZWwJRVesUKNChOemMm7Eg-HARq0-hb6RSem2j0VgudQp3YGKkLSeuDhZqyvoFTpDv2P7C-t7R5Lignrhl6VyURu_Xvlovp630rZvUZiEzUU25lBypHL5Lj5mvAlM7p9L--wZQ0zfQJy7mx_BIYBP5j-F91Qczzbg
+
+{
+  "creator": "6f3d1224-112a-46e7-8148-9b861797d67b",
+  "name": "Mystic Festival",
+  "description": "Festiwal metalowy w Gdańsku",
+  "dateTime": "2024-12-19T16:00:00.000Z",
+  "start": "2025-06-01",
+  "end": "2025-06-03",
+  "available_places": "10000",
+  "limited": 1
+}

@@ -1,29 +1,43 @@
 framework:
-    messenger:
-        failure_transport: failed
-
-        transports:
-            # https://symfony.com/doc/current/messenger.html#transport-configuration
-            async:
-                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
-                options:
-                    use_notify: true
-                    check_delayed_interval: 60000
-                retry_strategy:
-                    max_retries: 3
-                    multiplier: 2
-            failed: 'doctrine://default?queue_name=failed'
-            # sync: 'sync://'
-
-        default_bus: messenger.bus.default
-
-        buses:
-            messenger.bus.default: []
-
-        routing:
-            Symfony\Component\Mailer\Messenger\SendEmailMessage: async
-            Symfony\Component\Notifier\Message\ChatMessage: async
-            Symfony\Component\Notifier\Message\SmsMessage: async
-
-            # Route your messages to the transports
-            # 'App\Message\YourMessage': async
+  messenger:
+    default_bus: messenger.bus.default
+    buses:
+      messenger.bus.default: ~
+    transports:
+      async:
+        dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+        options:
+          exchange:
+            name: 'event_exchange'
+            type: 'topic'
+            default_publish_routing_key: create_event
+            arguments:
+              alternate-exchange: 'unprocessed_exchange'
+          queues:
+            event_queue:
+              binding_keys: ['create_event']
+      async_register:
+        dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+        options:
+          exchange:
+            name: 'register_exchange'
+            type: 'topic'
+            default_publish_routing_key: register_to_event
+            arguments:
+              alternate-exchange: 'unprocessed_exchange'
+          queues:
+            register_to_event_queue:
+              binding_keys: [ 'register_to_event' ]
+      async_booking:
+        dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+        options:
+          exchange:
+            name: 'booking_exchange'
+            type: 'topic'
+          queues:
+            booking_queue:
+              binding_keys: ['create_booking']
+    routing:
+      'App\EventManagement\Application\Message\CreateEventCommand': async
+      'App\EventManagement\Application\Message\RegisterUserToEventCommand': async_register
+      'App\BookingManagement\Application\Message\CreateBookingCommand': async_booking

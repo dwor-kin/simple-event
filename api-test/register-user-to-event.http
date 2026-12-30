@@ -1,0 +1,8 @@
+POST localhost:8000/api/event/register
+content-type: application/json
+authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE3MzY2ODgzNjEsImV4cCI6MTczNjY5MTk2MSwicm9sZXMiOlsiUk9MRV9VU0VSIl0sInVzZXJuYW1lIjoiZHdvcmtvbm9mYW1iZXJAZ21haWwuY29tIn0.SlVjqkeuSRG227S6l1NSfAS1AcBPhRMLSK_C-laKxgVaibNi2AvbBIof4bKFThs79o7SQb3n8wEpZ7yzM8gq_Np2ifWewAOsWh8Jdr9N2IqD8WkamPd4mjsTHy60zv63guSGMpnETVsJ8ZfS1CYXen2AjPmSQS1HBzj-D2FA3hDSRrK452dJvHTrpU4jZRMJ1ySAbhneWsP3CVVkHaApaGBzbBhbT_1ZPV3GK2_D1NuivXjKZzSjt2u148ma8Pt9t6FMI4Ewl3Qzf5cgQbWN-HYq6PkJ8F8bshDP5nexovhaHP3oZ9J8ebEhCAVSVeDGnraSPMoUur5_RVg--ffbow
+
+{
+  "userUuid": "6f3d1224-112a-46e7-8148-9b861797d67b",
+  "eventUuid": "9612629a-78ef-4da9-bd0a-13b6a9662a55"
+}

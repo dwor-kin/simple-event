@@ -1,0 +1,7 @@
+POST http://localhost:8000/api/user/login
+content-type: application/json
+
+{
+  "email": "dworkonofamber@gmail.com",
+  "password": "pass##word"
+}

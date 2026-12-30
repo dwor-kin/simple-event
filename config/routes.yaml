@@ -1,5 +1,14 @@
-controllers:
-    resource:
-        path: ../src/Controller/
-        namespace: App\Controller
+booking_management:
+    resource: '../src/BookingManagement/Infrastructure/Controller/Api'
     type: attribute
+    prefix: /api/booking
+
+user_management:
+    resource: '../src/UserManagement/Infrastructure/Controller/Api'
+    type: attribute
+    prefix: /api/user
+
+event_management:
+    resource: '../src/EventManagement/Infrastructure/Controller/Api'
+    type: attribute
+    prefix: /api/event

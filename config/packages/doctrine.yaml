@@ -18,12 +18,24 @@ doctrine:
             Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
         auto_mapping: true
         mappings:
-            App:
-                type: attribute
+            UserManagement:
                 is_bundle: false
-                dir: '%kernel.project_dir%/src/Entity'
-                prefix: 'App\Entity'
-                alias: App
+                type: xml
+                dir: '%kernel.project_dir%/src/UserManagement/Infrastructure/Persistence'
+                prefix: 'App\UserManagement\Domain\Entity'
+                alias: UserManagement
+            EventManagement:
+                is_bundle: false
+                type: xml
+                dir: '%kernel.project_dir%/src/EventManagement/Infrastructure/Persistence'
+                prefix: 'App\EventManagement\Domain\Entity'
+                alias: EventManagement
+            BookingManagement:
+                is_bundle: false
+                type: xml
+                dir: '%kernel.project_dir%/src/BookingManagement/Infrastructure/Persistence'
+                prefix: 'App\BookingManagement\Domain\Entity'
+                alias: BookingManagement
         controller_resolver:
             auto_mapping: false
 
