@@ -1,0 +1,72 @@
+    version: '3.8'
+
+    services:
+
+        # PHP service
+        app:
+            build: .
+            container_name: php-symfony
+            working_dir: /var/www/
+            volumes:
+                - ./:/var/www
+            networks:
+                - app-network
+
+        # Nginx service
+        nginx:
+            image: nginx:alpine
+            container_name: php-symfony-nginx
+            ports:
+                - 8000:80
+            volumes:
+                - ./:/var/www
+                - ./nginx/conf.d/:/etc/nginx/conf.d/
+            networks:
+                - app-network
+
+        database:
+            image: mysql:8.0
+            environment:
+                MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+                MYSQL_DATABASE: ${MYSQL_DATABASE:-app}
+                MYSQL_USER: ${MYSQL_USER:-app}
+                MYSQL_PASSWORD: ${MYSQL_PASSWORD:-set_me}
+            healthcheck:
+                test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+                timeout: 5s
+                retries: 5
+                start_period: 30s
+            ports:
+                - "3306:3306"
+            volumes:
+                - database_data:/var/lib/mysql:rw
+            networks:
+                - app-network
+
+        rabbitmq:
+            image: rabbitmq:3-management  # Używa wersji z panelem zarządzania
+            container_name: rabbitmq
+            ports:
+                - "5672:5672"  # Port dla protokołu AMQP
+                - "15672:15672"  # Port dla interfejsu webowego (Management UI)
+            environment:
+                RABBITMQ_DEFAULT_USER: admin  # Domyślna nazwa użytkownika
+                RABBITMQ_DEFAULT_PASS: admin  # Domyślne hasło użytkownika
+            volumes:
+                - rabbitmq_data:/var/lib/rabbitmq  # Przechowywanie trwałych danych
+            networks:
+                - app-network
+        redis:
+            image: redis:alpine
+            container_name: redis
+            ports:
+                - "6379:6379"
+            networks:
+                - app-network
+    networks:
+        app-network:
+            driver: bridge
+
+    volumes:
+        rabbitmq_data:
+        database_data:
